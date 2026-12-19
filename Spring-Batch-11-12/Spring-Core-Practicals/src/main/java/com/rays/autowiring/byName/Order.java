@@ -5,20 +5,9 @@ public class Order {
 	private Payment payment;
 	private Inventry inventry;
 
-	public Payment getPayment() {
-		return payment;
-	}
-
-	public void setPayment(Payment payment) {
-		this.payment = payment;
-	}
-
-	public Inventry getInventry() {
-		return inventry;
-	}
-
-	public void setInventry(Inventry inventry) {
-		this.inventry = inventry;
+	public Order(Payment p, Inventry i) {
+		this.payment = p;
+		this.inventry = i;
 	}
 
 	public void order(int item) {

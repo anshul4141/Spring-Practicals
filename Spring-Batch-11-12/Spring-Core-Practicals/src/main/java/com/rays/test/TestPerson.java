@@ -12,8 +12,7 @@ public class TestPerson {
 
 		Person p = factory.getBean("person", Person.class);
 
-		System.out.println(p.getName());
-		System.out.println(p.getAddress());
+		System.out.println(p);
 
 	}
 
