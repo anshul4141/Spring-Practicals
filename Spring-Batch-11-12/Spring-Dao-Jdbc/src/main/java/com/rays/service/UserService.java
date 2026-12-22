@@ -1,5 +1,7 @@
 package com.rays.service;
 
+import java.util.List;
+
 import javax.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +29,22 @@ public class UserService {
 	@Transactional
 	public void delete(int id) {
 		userDao.delete(id);
+	}
+
+	public UserDTO findbyPk(int id) {
+		return userDao.findbyPk(id);
+	}
+
+	public UserDTO findbyLogin(String login) {
+		return userDao.findbyLogin(login);
+	}
+
+	public UserDTO authenticate(String login, String password) {
+		return userDao.authenticate(login, password);
+	}
+
+	public List<UserDTO> search(UserDTO dto, int pageNo, int pageSize) {
+		return userDao.search(dto, pageNo, pageSize);
 	}
 
 }

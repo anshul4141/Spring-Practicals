@@ -20,7 +20,8 @@ public class TestUserService {
 
 		TestUserService test = context.getBean("testUser", TestUserService.class);
 
-		test.testAdd();
+		// test.testAdd();
+		test.testFindByPk();
 
 	}
 
@@ -43,6 +44,15 @@ public class TestUserService {
 
 	public void testDelete() {
 
+	}
+
+	public void testFindByPk() {
+		UserDTO dto = userService.findbyPk(3);
+		System.out.println(dto.getId());
+		System.out.println(dto.getFirstName());
+		System.out.println(dto.getLastName());
+		System.out.println(dto.getLogin());
+		System.out.println(dto.getPassword());
 	}
 
 }
