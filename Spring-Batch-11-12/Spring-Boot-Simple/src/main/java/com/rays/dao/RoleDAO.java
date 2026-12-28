@@ -13,7 +13,7 @@ public class RoleDAO {
 	@PersistenceContext
 	private EntityManager entityManager;
 
-	public int add(RoleDTO dto) {
+	public long add(RoleDTO dto) {
 		entityManager.persist(dto); // persist method is used to saved record
 		return dto.getId();
 	}
@@ -22,12 +22,12 @@ public class RoleDAO {
 		entityManager.merge(dto); // merge method is used to update record
 	}
 
-	public void delete(int id) {
+	public void delete(long id) {
 		RoleDTO dto = findByPk(id);
 		entityManager.remove(dto); // remove method is used to delete record
 	}
 
-	public RoleDTO findByPk(int id) {
+	public RoleDTO findByPk(long id) {
 		RoleDTO dto = entityManager.find(RoleDTO.class, id); // find method is to search by id
 		return dto;
 	}
