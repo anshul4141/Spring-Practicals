@@ -1,5 +1,7 @@
 package com.rays.service;
 
+import javax.management.RuntimeErrorException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -17,12 +19,26 @@ public class RoleService {
 
 	@Transactional(propagation = Propagation.REQUIRED)
 	public long add(RoleDTO dto) {
+
+		RoleDTO existDTO = findByName(dto.getName());
+
+		if (existDTO != null) {
+			throw new RuntimeException("role name is already exist");
+		}
+
 		roleDao.add(dto);
 		return dto.getId();
 	}
 
 	@Transactional(propagation = Propagation.REQUIRED)
 	public void update(RoleDTO dto) {
+
+		RoleDTO existDTO = findByName(dto.getName());
+
+		if (existDTO != null && existDTO.getId() != dto.getId()) {
+			throw new RuntimeException("role name is already exist");
+		}
+
 		roleDao.update(dto);
 	}
 
@@ -35,6 +51,15 @@ public class RoleService {
 	public RoleDTO findByPk(long id) {
 		RoleDTO dto = roleDao.findByPk(id);
 		return dto;
+	}
+
+	@Transactional(readOnly = true)
+	public RoleDTO findByName(String name) {
+
+		RoleDTO dto = roleDao.findByUniqueColumn("name", name);
+
+		return dto;
+
 	}
 
 }

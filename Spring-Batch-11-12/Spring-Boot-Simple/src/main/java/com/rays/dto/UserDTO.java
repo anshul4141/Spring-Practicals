@@ -1,5 +1,6 @@
 package com.rays.dto;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 
@@ -9,11 +10,22 @@ import com.rays.common.BaseDTO;
 @Table(name = "st_user")
 public class UserDTO extends BaseDTO {
 
+	@Column(name = "FIRST_NAME", length = 45)
 	private String firstName;
+
+	@Column(name = "LAST_NAME", length = 45)
 	private String lastName;
+
+	@Column(name = "LOGIN", length = 45)
 	private String login;
+
+	@Column(name = "PASSWORD", length = 45)
 	private String password;
+
+	@Column(name = "ROLE_ID", length = 45)
 	private Long roleId;
+
+	@Column(name = "ROLE_NAME", length = 45)
 	private String roleName;
 
 	public String getFirstName() {
