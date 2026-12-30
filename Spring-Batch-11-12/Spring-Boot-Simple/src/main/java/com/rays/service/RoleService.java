@@ -1,5 +1,7 @@
 package com.rays.service;
 
+import java.util.List;
+
 import javax.management.RuntimeErrorException;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,6 +62,11 @@ public class RoleService {
 
 		return dto;
 
+	}
+
+	@Transactional(readOnly = true)
+	public List<RoleDTO> search(RoleDTO dto, int pageNo, int pageSize) {
+		return roleDao.search(dto, pageNo, pageSize);
 	}
 
 }

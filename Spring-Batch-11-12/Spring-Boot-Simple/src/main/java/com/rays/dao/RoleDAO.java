@@ -1,5 +1,6 @@
 package com.rays.dao;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.EntityManager;
@@ -37,6 +38,45 @@ public class RoleDAO {
 	public RoleDTO findByPk(long id) {
 		RoleDTO dto = entityManager.find(RoleDTO.class, id); // find method is to search by id
 		return dto;
+	}
+
+	public List<RoleDTO> search(RoleDTO dto, int pageNo, int pageSize) {
+
+		CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+
+		CriteriaQuery<RoleDTO> criteriaQuery = builder.createQuery(RoleDTO.class);
+
+		Root<RoleDTO> qRoot = criteriaQuery.from(RoleDTO.class);
+
+		List<Predicate> conditions = new ArrayList<Predicate>();
+
+		if (dto != null) {
+			if (dto.getId() != null) {
+				conditions.add(builder.equal(qRoot.get("id"), dto.getId()));
+			}
+
+			if (dto.getName() != null && dto.getName().length() > 0) {
+				conditions.add(builder.like(qRoot.get("name"), dto.getName()));
+			}
+
+			if (dto.getDescription() != null && dto.getDescription().length() > 0) {
+				conditions.add(builder.like(qRoot.get("description"), dto.getDescription()));
+			}
+		}
+
+		criteriaQuery.where(conditions.toArray(new Predicate[conditions.size()]));
+
+		TypedQuery<RoleDTO> query = entityManager.createQuery(criteriaQuery);
+
+		if (pageSize > 0) {
+			query.setFirstResult(pageNo * pageSize);
+			query.setMaxResults(pageSize);
+		}
+
+		List<RoleDTO> list = query.getResultList();
+
+		return list;
+
 	}
 
 	public RoleDTO findByUniqueColumn(String attribute, String value) {
